@@ -58,6 +58,15 @@
  .ipad { width:520px; height:380px; }
  .closer { font-size:26px; margin:0 0 26px; }
  .closing .thanks { margin-top:0; }
+ .nicon { display:block; width:100%; height:120px; margin:-4px 0 12px; background:#F3EFE2; border-radius:6px; padding:8px; }
+ .road { margin-top:auto; display:grid; grid-template-columns:repeat(4,1fr); position:relative; padding-top:8px; }
+ .road::before { content:''; position:absolute; left:12%; right:12%; top:17px; border-top:3px dashed #C9C3B2; }
+ .stop { text-align:center; position:relative; font-size:17px; }
+ .stop i { display:block; width:20px; height:20px; margin:0 auto 8px; border-radius:50%; background:var(--paper); border:3px solid var(--navy); position:relative; }
+ .stop.done i { background:var(--green); border-color:var(--green); }
+ .stop b { display:block; font:600 13px var(--label); letter-spacing:.12em; text-transform:uppercase; color:var(--navy); }
+ .stop.done b { color:var(--green); }
+ .stop span { color:var(--muted); }
  .divider { justify-content:center; background:var(--navy); color:#fff; }
  .divider .eyebrow { color:#C9D2E6; }
  /* diagram */
@@ -170,9 +179,36 @@
  <div class=eyebrow>What's next</div>
  <h2>Small steps, their process.</h2>
  <div class=next>
-  <div class=card><b>Their Airtable</b>Swap the demo base for theirs: one ID and a read-only token. Same rules, same page.</div>
-  <div class=card><b>History</b>With earlier months in Airtable: vs last month and last year by partner and ZIP, the way restaurant groups track stores.</div>
-  <div class=card><b>Hosted, with sign-in</b>Behind a login for the Programs team, with the decision log shared.</div>
+  <div class=card><svg class=nicon viewBox="0 0 200 110" aria-hidden=true>
+   <rect x="96" y="16" width="92" height="78" rx="8" fill="#fff" stroke="#111" stroke-width="2.5"/>
+   <rect x="96" y="16" width="92" height="20" rx="8" fill="#E9EDF5" stroke="#111" stroke-width="2.5"/>
+   <path d="M96 56 H188 M96 75 H188 M127 36 V94 M158 36 V94" stroke="#111" stroke-width="1.6" opacity=".55"/>
+   <path d="M8 55 C30 55 30 55 52 55" fill="none" stroke="#00205B" stroke-width="5" stroke-linecap="round"/>
+   <rect x="50" y="40" width="26" height="30" rx="6" fill="#00205B"/>
+   <path d="M76 47 H90 M76 63 H90" stroke="#00205B" stroke-width="5" stroke-linecap="round"/>
+   <path d="M60 22 l6 -10 M70 26 l10 -6" stroke="#E2A65A" stroke-width="3" stroke-linecap="round"/>
+  </svg><b>Their Airtable</b>Swap the demo base for theirs: one ID and a read-only token. Same rules, same page.</div>
+  <div class=card><svg class=nicon viewBox="0 0 200 110" aria-hidden=true>
+   <path d="M18 96 H190 M18 96 V12" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M24 74 L58 66 L92 70 L126 56 L160 60 L186 48" fill="none" stroke="#B9B3A3" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+   <path d="M24 64 L58 58 L92 50 L126 44 L160 36 L186 24" fill="none" stroke="#1A5E3D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="186" cy="24" r="6" fill="#1A5E3D"/>
+   <text x="112" y="88" font-family="League Spartan, sans-serif" font-size="12" fill="#6B6A63">last year</text>
+   <text x="34" y="34" font-family="League Spartan, sans-serif" font-size="12" fill="#1A5E3D">this year</text>
+  </svg><b>History</b>With earlier months in Airtable: vs last month and last year by partner and ZIP, the way restaurant groups track stores.</div>
+  <div class=card><svg class=nicon viewBox="0 0 200 110" aria-hidden=true>
+   <path d="M52 86 C26 86 22 56 44 50 C42 28 72 18 86 34 C96 14 132 14 138 40 C164 36 178 62 160 80 C156 84 150 86 144 86 Z" fill="#E9EDF5" stroke="#00205B" stroke-width="3" stroke-linejoin="round"/>
+   <rect x="82" y="56" width="38" height="30" rx="5" fill="#00205B"/>
+   <path d="M89 56 V48 a12 12 0 0 1 24 0 V56" fill="none" stroke="#00205B" stroke-width="5"/>
+   <circle cx="101" cy="69" r="4" fill="#fff"/><rect x="99.5" y="70" width="3" height="8" fill="#fff"/>
+   <circle cx="40" cy="98" r="7" fill="#D9B68B"/><circle cx="62" cy="100" r="7" fill="#D2453B" opacity=".85"/><circle cx="84" cy="100" r="7" fill="#6E9F45"/>
+  </svg><b>Hosted, with sign-in</b>Behind a login for the Programs team, with the decision log shared.</div>
+ </div>
+ <div class=road>
+  <div class="stop done"><i></i><b>Today</b><span>Demo base, sample data</span></div>
+  <div class=stop><i></i><b>Step 1</b><span>Their Airtable, same rules</span></div>
+  <div class=stop><i></i><b>Step 2</b><span>History: vs last month and last year</span></div>
+  <div class=stop><i></i><b>Step 3</b><span>Hosted, signed in, shared log</span></div>
  </div>
 </section>
 

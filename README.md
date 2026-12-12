@@ -4,6 +4,7 @@
 **Problem:** Sensitive records (Problem 4, track A: monthly partner reports)
 **Built at:** Houston Claude Code Impact Lab, December 12, 2026
 **Demo video (1:47):** https://drive.google.com/file/d/1C0PSkjmU1IuIBMLMyjBMsKQdqYpYovOx/view
+**Live snapshot (sample data):** https://extra-zeros-checker.vercel.app · deck: https://extra-zeros-checker.vercel.app/deck/
 
 ## In one line
 

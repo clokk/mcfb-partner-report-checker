@@ -25,6 +25,8 @@ It reads the month's partner reports straight from Airtable with a read-only key
 
 A person decides every flag, and the decision goes to a log. Nothing is ever written back to Airtable.
 
+**No AI reads the data.** The checks are fixed rules that run on the food bank's own machine. Partner data goes from their Airtable to that machine and nowhere else: not to Claude, and not to any other model. Claude Code helped build the checker, but it plays no part when the checker runs.
+
 ## How to try it
 
 You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 and DuckDB for you).

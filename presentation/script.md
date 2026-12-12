@@ -16,7 +16,9 @@ Setup before recording:
 > Every month about ninety partners report who they served, and staff check it by eye. In the sample month, two partners typed two extra zeros, and November looked almost four times bigger than it was. The goal: one check that gives the same answer, whoever runs it.
 
 **[Slide 3: "Live demo", then switch to the checker tab] · 0:20–1:05**
-> This page reads their Airtable live, with a read-only key, and runs fixed rules. No AI touches a number. It caught all fifteen planted problems with no false flags.
+> Here's the checker: it reads their Airtable live through a read-only token and runs fixed rules. No AI touches a number.
+>
+> *(switch to the checker tab)* On the sample month, it caught all fifteen planted problems, with no false flags.
 >
 > *(click R30129)* Each flag shows the two numbers that disagree, and drafts a note to the partner, *(click Español)* in English or Spanish. *(click Confirmed)* A person decides, and it's logged. Nothing is written back to Airtable.
 >

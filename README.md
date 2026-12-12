@@ -39,12 +39,33 @@ You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 and DuckDB fo
    uv run python test_answer_key.py --pack
    ```
    It prints `caught 15 of 15` and lists any missed or extra flags.
-3. **Live from Airtable:** load the three `p4a_*` report files into an Airtable base as tables named `Partner reports`, `Reports by ZIP` and `Expected reports`. Create a personal access token with only `data.records:read` and `schema.bases:read`, for that one base. Copy `.env.example` to `.env.local` and fill in the token and base ID. Then:
+3. **Live from Airtable:** see the next section, then run:
    ```
    cd checker
    uv run python serve.py
    ```
    Open http://127.0.0.1:8767/. The page pulls Airtable on load and reloads itself when the data changes. The slide deck is at http://127.0.0.1:8767/deck.
+
+## Connect your own Airtable
+
+The checker reads Airtable with a **personal access token** (Airtable's name for an API key). It only needs to read.
+
+1. **Have the three tables in one base,** named `Partner reports`, `Reports by ZIP` and `Expected reports`, with the same column names as the `p4a_*` files in `builder-pack/data/`. To try it on the sample data, create a base and import those three CSV files.
+2. **Create a token** at https://airtable.com/create/tokens:
+   - Name: anything, for example `partner report checker (read-only)`.
+   - Scopes: **only** `data.records:read` and `schema.bases:read`. Leave every write scope off.
+   - Access: **only** the one base from step 1.
+   - Copy the token when Airtable shows it. It's shown only once.
+3. **Find the base ID:** open the base in Airtable. It's the part of the address that starts with `app` (for example `airtable.com/appXXXXXXXXXXXXXX/...`).
+4. **Save both on the computer that runs the checker:** copy `.env.example` (at the top of the repo) to `.env.local`, and fill in:
+   ```
+   AIRTABLE_TOKEN=pat...
+   AIRTABLE_BASE_ID=app...
+   ```
+   `.env.local` is listed in `.gitignore`, so it is never committed. Don't paste the token anywhere else.
+5. **Check it:** `cd checker && uv run python fetch.py` prints the record count for each table. If a column is missing or renamed, it says which one and writes nothing.
+
+To stop access, revoke the token on the same Airtable page. Nothing else needs to change.
 
 ## What's real and what's faked
 

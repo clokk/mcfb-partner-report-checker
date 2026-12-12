@@ -1,0 +1,11 @@
+[project]
+name = "checker"
+version = "0.1.0"
+description = "Monthly partner report checker for MCFB (Impact Lab, problem 4 track A)"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb==2.0.1",
+]
+
+[tool.uv]
+package = false

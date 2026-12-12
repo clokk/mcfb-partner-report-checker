@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consistent partner reporting · MCFB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;600&family=League+Spartan:wght@500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+ :root { --paper:#F8F5EC; --desk:#E6E9DC; --rule:#D9D5C6; --ink:#111; --muted:#6B6A63; --navy:#00205B; --green:#1A5E3D; --burgundy:#971F2C; --amber:#8A5A00;
+         --mono:'JetBrains Mono',ui-monospace,monospace; --label:'League Spartan',system-ui,sans-serif; --serif:'Source Serif 4',Georgia,serif; --display:'Bodoni Moda',Georgia,serif; }
+ * { box-sizing:border-box; }
+ html, body { margin:0; height:100%; background:var(--desk); overflow:hidden; }
+ .stage { position:fixed; inset:0; display:grid; place-items:center; }
+ .slide { position:absolute; width:1280px; height:720px; background:var(--paper); color:var(--ink); padding:64px 76px; display:none;
+          font:24px/1.4 var(--serif); box-shadow:0 10px 40px rgba(0,0,0,.12); transform-origin:center; }
+ .slide.on { display:flex; flex-direction:column; }
+ .mascot { position:absolute; right:84px; top:118px; width:330px; height:330px; }
+ .eyebrow { font:600 15px var(--label); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+ h1 { font:italic 600 76px/1.02 var(--display); margin:18px 0 0; }
+ h2 { font:italic 500 50px/1.08 var(--display); margin:12px 0 28px; }
+ .rule2 { border-top:3px double var(--ink); margin:30px 0 24px; width:120px; }
+ .who { margin-top:auto; display:flex; gap:28px; align-items:flex-end; }
+ .who b { font:600 30px var(--label); letter-spacing:.02em; display:block; }
+ .who span { color:var(--muted); font-size:21px; }
+ .big { font:600 150px/1 var(--mono); color:var(--burgundy); letter-spacing:-.02em; }
+ .bigcap { font:italic 30px var(--serif); margin-top:10px; }
+ .typos { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:4px; }
+ .typo { display:grid; grid-template-columns:auto auto; gap:2px 18px; align-items:baseline; justify-content:start; border:1px solid var(--rule); border-radius:8px; padding:14px 20px; background:#FBF9F3; }
+ .typo span { color:var(--muted); font-size:19px; }
+ .typo b { font:600 34px var(--mono); }
+ .typo b.bad { color:var(--burgundy); }
+ .typo u { text-decoration:none; background:#F3D9D6; border-radius:4px; padding:0 3px; }
+ .bars { margin-top:26px; display:flex; flex-direction:column; gap:12px; }
+ .barrow { display:grid; grid-template-columns:270px 1fr 150px; gap:18px; align-items:center; font-size:20px; }
+ .barrow b { font:600 28px var(--mono); text-align:right; }
+ .barrow b.bad { color:var(--burgundy); }
+ .track { height:22px; background:#ECE8DB; border-radius:11px; overflow:hidden; }
+ .fill { height:100%; background:var(--green); border-radius:11px; }
+ .fill.bad { background:var(--burgundy); }
+ .goal { margin-top:auto; border-left:4px solid var(--navy); padding:6px 0 6px 18px; font-size:23px; }
+ .goal em { display:block; font:600 14px var(--label); letter-spacing:.14em; text-transform:uppercase; font-style:normal; color:var(--navy); margin-bottom:4px; }
+ .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:auto; }
+ .fact { border-top:2px solid var(--ink); padding-top:12px; }
+ .fact b { font:600 34px var(--mono); display:block; }
+ .fact span { color:var(--muted); font-size:20px; }
+ .demo { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; flex:1; align-items:center; }
+ .url { font:600 26px var(--mono); color:var(--navy); border:2px solid var(--navy); padding:14px 18px; border-radius:6px; display:inline-block; }
+ ul.clean { list-style:none; padding:0; margin:0; }
+ ul.clean li { padding:12px 0; border-bottom:1px solid var(--rule); display:flex; gap:16px; align-items:baseline; }
+ ul.clean li b { font:600 16px var(--label); letter-spacing:.1em; text-transform:uppercase; color:var(--green); min-width:28px; }
+ .rules { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; font-size:21px; }
+ .rules div { padding:11px 0; border-bottom:1px solid var(--rule); }
+ .rules em { display:block; font:600 14px var(--label); letter-spacing:.12em; text-transform:uppercase; font-style:normal; color:var(--green); margin-bottom:2px; }
+ .rules em::before { content:'✓ '; }
+ .next { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+ .card { border:1px solid var(--rule); border-radius:8px; padding:20px 22px; background:#FBF9F3; font-size:21px; }
+ .card b { display:block; font:600 15px var(--label); letter-spacing:.12em; text-transform:uppercase; color:var(--navy); margin-bottom:8px; }
+ .thanks { margin-top:auto; font:italic 500 44px var(--display); }
+ .closing { display:grid; grid-template-columns:520px 1fr; gap:48px; align-items:center; flex:1; }
+ .ipad { width:520px; height:380px; }
+ .closer { font-size:26px; margin:0 0 26px; }
+ .closing .thanks { margin-top:0; }
+ .divider { justify-content:center; background:var(--navy); color:#fff; }
+ .divider .eyebrow { color:#C9D2E6; }
+ /* diagram */
+ .flow { display:grid; grid-template-columns:1fr 60px 1fr 60px 1.15fr; align-items:center; gap:0; flex:1; }
+ .col { display:flex; flex-direction:column; gap:14px; }
+ .box { border:2px solid var(--ink); border-radius:8px; padding:12px 14px; background:#fff; font-size:18px; }
+ .box b { display:block; font:600 14px var(--label); letter-spacing:.12em; text-transform:uppercase; margin-bottom:3px; }
+ .box.src { border-color:var(--muted); }
+ .box.rule { border-color:var(--navy); background:#E9EDF5; }
+ .box.out { border-color:var(--green); background:#E8F2EC; }
+ .box.keep { border-style:dashed; }
+ .arrow { text-align:center; font:600 30px var(--mono); color:var(--muted); }
+ .small { font-size:17px; color:var(--muted); }
+ .two { display:grid; grid-template-columns:1fr 1fr; gap:40px; font-size:21px; }
+ .two h3 { font:600 15px var(--label); letter-spacing:.12em; text-transform:uppercase; margin:0 0 8px; color:var(--navy); }
+ .two p { margin:0 0 18px; }
+ .nums { display:grid; grid-template-columns:repeat(2,1fr); gap:22px 40px; }
+ .nums div { border-top:2px solid var(--ink); padding-top:10px; }
+ .nums b { font:600 40px var(--mono); display:block; }
+ .nums span { color:var(--muted); font-size:19px; }
+ .foot { position:absolute; left:76px; right:76px; bottom:26px; display:flex; justify-content:space-between; font:500 13px var(--label); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+ .notes { position:fixed; left:0; right:0; bottom:0; background:rgba(17,17,17,.92); color:#fff; font:17px/1.45 var(--serif); padding:14px 28px; display:none; max-height:34vh; overflow:auto; }
+ body.shownotes .notes { display:block; }
+ .hint { position:fixed; right:14px; bottom:10px; font:12px var(--label); color:var(--muted); letter-spacing:.06em; }
+ body.shownotes .hint { display:none; }
+</style></head>
+<body>
+<div class=stage>
+
+<section class=slide data-notes="Hi, I'm Connor Leisz, team Extra Zeros. I'm from Houston and co-founded Sixtop, which puts a restaurant's data in one place. I took on problem four: consistent monthly reporting for Montgomery County Food Bank.">
+ <div class=eyebrow>Team Extra Zeros · Problem 4: sensitive records, responsibly · Dec 12, 2026</div>
+
+ <svg class=mascot viewBox="0 0 340 340" role=img aria-label="A smiling grocery bag holding a loaf of bread, with an apple beside it">
+  <ellipse cx="170" cy="318" rx="140" ry="12" fill="#000" opacity=".07"/>
+  <g transform="rotate(-14 165 110)">
+   <rect x="92" y="62" width="150" height="88" rx="44" fill="#E2A65A" stroke="#9A6430" stroke-width="3.5"/>
+   <path d="M128 82 q10 22 0 44 M162 78 q10 26 0 52 M196 82 q10 22 0 44" fill="none" stroke="#B97A3A" stroke-width="4" stroke-linecap="round"/>
+   <ellipse cx="140" cy="84" rx="22" ry="7" fill="#F2C98A" opacity=".8"/>
+  </g>
+  <path d="M60 138 L262 138 L276 306 L46 306 Z" fill="#D9B68B" stroke="#8A6A45" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M60 138 L262 138 L264 160 L58 160 Z" fill="#C9A274" stroke="#8A6A45" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M84 160 L80 300 M240 160 L246 300" stroke="#B8946A" stroke-width="2" opacity=".6"/>
+  <ellipse cx="122" cy="212" rx="8" ry="10" fill="#2B2B2B"/>
+  <ellipse cx="190" cy="212" rx="8" ry="10" fill="#2B2B2B"/>
+  <circle cx="125" cy="208" r="2.6" fill="#fff"/>
+  <circle cx="193" cy="208" r="2.6" fill="#fff"/>
+  <circle cx="102" cy="236" r="11" fill="#E8897A" opacity=".55"/>
+  <circle cx="210" cy="236" r="11" fill="#E8897A" opacity=".55"/>
+  <path d="M132 236 Q156 262 180 236" fill="none" stroke="#2B2B2B" stroke-width="4.5" stroke-linecap="round"/>
+  <g transform="translate(6 0)">
+   <path d="M262 236 C240 220 210 234 214 266 C217 294 238 312 262 303 C286 312 307 294 310 266 C314 234 284 220 262 236 Z" fill="#D2453B" stroke="#8C2A22" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M262 236 Q264 222 272 214" fill="none" stroke="#6B4423" stroke-width="4" stroke-linecap="round"/>
+   <path d="M268 222 C278 206 298 206 304 214 C296 226 280 228 268 222 Z" fill="#6E9F45" stroke="#41662A" stroke-width="2.5" stroke-linejoin="round"/>
+   <ellipse cx="236" cy="258" rx="7" ry="13" fill="#fff" opacity=".45" transform="rotate(20 236 258)"/>
+  </g>
+  <path d="M38 96 l5 10 10 5 -10 5 -5 10 -5 -10 -10 -5 10 -5 Z" fill="#E2A65A" opacity=".8"/>
+  <path d="M292 70 l3.5 7 7 3.5 -7 3.5 -3.5 7 -3.5 -7 -7 -3.5 7 -3.5 Z" fill="#6E9F45" opacity=".8"/>
+ </svg>
+ <h1>Same report,<br>whoever runs it.</h1>
+ <div class=rule2></div>
+ <div style="font-size:28px;max-width:700px">Consistent partner reporting for the Montgomery County Food Bank</div>
+ <div class=who><div><b>Connor Leisz</b><span>Houston born and raised · Rice · games, including a stint at MrBeast · co-founder, Sixtop: all your restaurant data in one place</span></div></div>
+</section>
+
+<section class=slide data-notes="Every month about ninety partners report who they served, through Airtable, Link2Feed, even paper, and staff check it by eye. In the sample month, two partners typed two extra zeros, and November looked almost four times bigger than it was. The goal: one check that gives the same answer whoever runs it.">
+ <div class=eyebrow>The problem</div>
+ <h2>Two typos made November look 4&times; bigger.</h2>
+ <div class=typos>
+  <div class=typo><span>Partner 014 meant</span><b>1894</b><span>but typed</span><b class=bad>1894<u>00</u></b></div>
+  <div class=typo><span>Partner 060 meant</span><b>311</b><span>but typed</span><b class=bad>311<u>00</u></b></div>
+ </div>
+ <div class=bars>
+  <div class=barrow><span>People served, as typed</span><div class=track><div class="fill bad" style="width:100%"></div></div><b class=bad>293,739</b></div>
+  <div class=barrow><span>With the two typos fixed</span><div class=track><div class=fill style="width:25.7%"></div></div><b>75,444</b></div>
+ </div>
+ <div class=goal><em>The goal</em>One repeatable check, so anyone who runs the monthly report gets the same answer, and typos are caught before the numbers go to leadership.</div>
+</section>
+
+<section class=slide data-notes="Switch to the checker. This page reads their Airtable live, with a read-only key, and runs fixed rules. No AI touches a number. It caught all fifteen planted problems with no false flags. Click R30129: each flag shows the two numbers that disagree and drafts a note to the partner. Click Español. Click Confirmed: a person decides, and it's logged. Nothing is written back. People by ZIP: 3,900 visits are really 1,800 people; adding partners' own counts overstates by 22%. Switch to Airtable, change R30113 from 189400 to 1894, switch back: the flag clears on its own.">
+ <div class=eyebrow>Live demo</div>
+ <h2>The checker</h2>
+ <div class=demo>
+  <ul class=clean>
+   <li><b>In</b>Their Airtable, read live with a read-only key</li>
+   <li><b>Rules</b>Fixed SQL. No AI computes or changes a number</li>
+   <li><b>Out</b>Flags with reasons, drafts to partners, a decision log</li>
+   <li><b>Person</b>Decides every flag and sends every message</li>
+  </ul>
+  <div><div class=url>localhost:8767</div>
+   <p class=small style="margin-top:18px">15 of 15 planted problems caught, 0 false flags<br>3,963 visits → 1,814 unique people</p></div>
+ </div>
+</section>
+
+<section class=slide data-notes="Claude Code built it with me. The numbers stay in fixed rules, so the answer never depends on who runs it. It starts from exports they already have, uses IDs, not names, and nothing goes out without staff.">
+ <div class=eyebrow>How it works · built to plug in</div>
+ <h2>Claude builds it. Fixed rules run it.</h2>
+ <div class=rules>
+  <div><em>Starts from an export that exists</em>Airtable tables and Link2Feed's visit export, as they are</div>
+  <div><em>Usable on Monday</em>One page, a CSV decision log, copy-ready drafts</div>
+  <div><em>Nothing writes to Airtable</em>Read-only token; staff fix the record themselves</div>
+  <div><em>A person checks first</em>Every flag decided, every message sent by staff</div>
+  <div><em>IDs, not names</em>Partner IDs and totals; neighbors stay out</div>
+  <div><em>Input and output shown</em>What came in, what was flagged, what a person decides</div>
+  <div><em>Who runs it</em>Programs staff, in a browser. No commands</div>
+  <div><em>Named owner</em>Built for Jacob and the Programs team</div>
+ </div>
+</section>
+
+<section class=slide data-notes="Next: point it at their real Airtable, add last-year comparisons once the history is there, and keep their process. The tool fits the work, not the other way round.">
+ <div class=eyebrow>What's next</div>
+ <h2>Small steps, their process.</h2>
+ <div class=next>
+  <div class=card><b>Their Airtable</b>Swap the demo base for theirs: one ID and a read-only token. Same rules, same page.</div>
+  <div class=card><b>History</b>With earlier months in Airtable: vs last month and last year by partner and ZIP, the way restaurant groups track stores.</div>
+  <div class=card><b>Hosted, with sign-in</b>Behind a login for the Programs team, with the decision log shared.</div>
+ </div>
+</section>
+
+<section class=slide data-notes="I built all of this today, from an iPad. It's not about the tools. For the Programs team, the monthly check goes from eyeballing ninety reports to deciding twelve flags, and anyone who runs it gets the same answer. Thank you!">
+ <div class=closing>
+  <svg class=ipad viewBox="0 0 520 380" role=img aria-label="An iPad showing Clawd, the Claude Code mascot, in a terminal">
+   <ellipse cx="260" cy="362" rx="220" ry="10" fill="#000" opacity=".07"/>
+   <rect x="20" y="14" width="480" height="336" rx="30" fill="#2A2A2E" stroke="#1A1A1C" stroke-width="3"/>
+   <rect x="44" y="36" width="432" height="292" rx="10" fill="#1E1F24"/>
+   <circle cx="260" cy="25" r="3.5" fill="#444"/>
+   <g font-family="JetBrains Mono, monospace" font-size="13" fill="#9AA39B">
+    <text x="64" y="64"><tspan fill="#D97757">&gt;</tspan> build the checker for MCFB</text>
+    <text x="64" y="86"><tspan fill="#6E9F45">✓</tspan> 15 of 15 planted problems caught</text>
+    <text x="64" y="108"><tspan fill="#6E9F45">✓</tspan> nothing written to Airtable</text>
+   </g>
+   <g transform="translate(193 128) scale(1.25)">
+    <rect x="18" y="0" width="72" height="54" fill="#D97757"/>
+    <rect x="4" y="22" width="14" height="14" fill="#D97757"/>
+    <rect x="90" y="22" width="14" height="14" fill="#D97757"/>
+    <rect x="22" y="54" width="10" height="20" fill="#D97757"/>
+    <rect x="38" y="54" width="10" height="20" fill="#D97757"/>
+    <rect x="60" y="54" width="10" height="20" fill="#D97757"/>
+    <rect x="76" y="54" width="10" height="20" fill="#D97757"/>
+    <rect x="34" y="16" width="8" height="14" fill="#1E1F24"/>
+    <rect x="66" y="16" width="8" height="14" fill="#1E1F24"/>
+   </g>
+   <g transform="translate(286 262) rotate(-18)">
+    <rect x="0" y="-9" width="150" height="18" rx="9" fill="#F2F2F2" stroke="#B9B9B9" stroke-width="2"/>
+    <path d="M150 -9 L172 0 L150 9 Z" fill="#E6E6E6" stroke="#B9B9B9" stroke-width="2" stroke-linejoin="round"/>
+   </g>
+   <path d="M92 282 q30 -26 60 0 t60 0" fill="none" stroke="#E2A65A" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="88" cy="252" r="5" fill="#D2453B"/><circle cx="108" cy="246" r="4" fill="#6E9F45"/>
+  </svg>
+  <div>
+   <div class=eyebrow>One more thing</div>
+   <h2>Built today, start to finish, on an iPad.</h2>
+   <p class=closer style="font-size:22px;color:var(--muted)">It's not about the tools. It's about understanding the problem.</p>
+   <p class=closer><b>For the Programs team:</b> from eyeballing 90 reports to deciding 12 flags, with the same answer whoever runs it.</p>
+   <div class=thanks>Thank you.</div>
+  </div>
+ </div>
+</section>
+
+<section class="slide divider" data-notes="Backup slides for the live finalist demo.">
+ <div class=eyebrow>Backup · for questions</div>
+ <h1 style="color:#fff">How it works,<br>and what we learned</h1>
+</section>
+
+<section class=slide data-notes="Walk left to right. Sources stay where they are. All rules live in one SQL file. The page is the only output; decisions go to the checker's own log, never back to Airtable.">
+ <div class=eyebrow>How it works</div>
+ <h2>Sources stay put. Rules live in one file.</h2>
+ <div class=flow>
+  <div class=col>
+   <div class="box src"><b>Airtable</b>Partner reports · reports by ZIP · who owes a report</div>
+   <div class="box src"><b>Link2Feed</b>De-identified visit export</div>
+   <div class="box src"><b>Reference</b>Partner list · service-area ZIPs</div>
+  </div>
+  <div class=arrow>→</div>
+  <div class=col>
+   <div class="box rule"><b>Read-only pull</b>Personal access token, 2 read scopes, 1 base</div>
+   <div class="box rule"><b>checks.sql · DuckDB</b>Every flag and figure. Same input, same output, stamped</div>
+  </div>
+  <div class=arrow>→</div>
+  <div class=col>
+   <div class="box out"><b>The page</b>Needs review · still owed · who's reported · people by ZIP · totals</div>
+   <div class="box out keep"><b>Decision log</b>Who, when, the numbers then. CSV. Not Airtable</div>
+   <div class="box out keep"><b>Drafts</b>English and Spanish. Staff send</div>
+  </div>
+ </div>
+ <div class=small>Python 3.12 · DuckDB · Airtable REST API · plain HTML · built with Claude Code</div>
+</section>
+
+<section class=slide data-notes="Three lessons. The Airtable connector is great for chat but works as text, not as a data pipe; a scoped token is the right tool. Don't change processes you don't understand; switching costs are real. And we couldn't run against their production Airtable, so we built a mirror with the pack's data.">
+ <div class=eyebrow>What we learned</div>
+ <h2>Plug into the work, don't replace it.</h2>
+ <div class=two>
+  <div>
+   <h3>Connector vs token</h3>
+   <p>The Airtable connector for Claude is great in chat, but it reads data as text. For moving data, a read-only token straight to Airtable is cleaner, and it proves nothing can be written.</p>
+   <h3>Don't change what you don't understand</h3>
+   <p>Switching costs are real. The form, the checklist and Link2Feed stay. The tool only points; people fix.</p>
+  </div>
+  <div>
+   <h3>Honest about the data</h3>
+   <p>We couldn't run on MCFB's production Airtable, so we built our own base with the pack's files. The export matches them row for row.</p>
+   <h3>Thanks to Jacob</h3>
+   <p>For walking through Link2Feed, SharePoint and Airtable, and the Claude skills he's building on the Airtable connector. This repo is meant as a reference for that work.</p>
+  </div>
+ </div>
+</section>
+
+<section class=slide data-notes="If judges ask how we know it's right: the answer key, the row-for-row match, and the run stamp.">
+ <div class=eyebrow>Checked, not claimed</div>
+ <h2>How we know it's right.</h2>
+ <div class=nums>
+  <div><b>15 / 15</b><span>planted problems caught, 0 false flags (pack answer key)</span></div>
+  <div><b>row for row</b><span>Airtable export matches the pack's files</span></div>
+  <div><b>1,814</b><span>unique people from 3,963 visits; partner sums say 2,221 (+22%)</span></div>
+  <div><b>same stamp</b><span>same input and rules give the identical page, every run</span></div>
+ </div>
+</section>
+
+<section class=slide data-notes="Open questions we'd take back to the Programs team.">
+ <div class=eyebrow>Open questions for MCFB</div>
+ <h2>What we'd ask next.</h2>
+ <ul class=clean>
+  <li><b>1</b>How do leaders want a flag explained? (the pack says this isn't known yet)</li>
+  <li><b>2</b>Is a report late after the 3rd, or only missing after the 8th?</li>
+  <li><b>3</b>Does Airtable keep earlier months? That unlocks vs last month and vs last year.</li>
+  <li><b>4</b>Which partners need Spanish, and who should review the wording?</li>
+ </ul>
+</section>
+
+</div>
+<div class=notes id=notes></div>
+<div class=hint>← → to move · F full screen · N notes</div>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function fit() {
+  const s = Math.min(innerWidth / 1280, innerHeight / 720) * 0.96;
+  slides.forEach(el => el.style.transform = `scale(${s})`);
+}
+function go(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((el, k) => el.classList.toggle('on', k === i));
+  document.getElementById('notes').textContent = `${i + 1}/${slides.length} · ` + (slides[i].dataset.notes || '');
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('shownotes');
+});
+addEventListener('click', e => { if (e.clientX > innerWidth / 2) go(i + 1); else go(i - 1); });
+addEventListener('resize', fit);
+fit(); go(i);
+</script>
+</body></html>

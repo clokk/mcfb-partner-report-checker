@@ -67,6 +67,7 @@
  .stop b { display:block; font:600 13px var(--label); letter-spacing:.12em; text-transform:uppercase; color:var(--navy); }
  .stop.done b { color:var(--green); }
  .stop span { color:var(--muted); }
+ .dflow { width:560px; height:348px; display:block; }
  .divider { justify-content:center; background:var(--navy); color:#fff; }
  .divider .eyebrow { color:#C9D2E6; }
  /* diagram */
@@ -155,8 +156,61 @@
    <li><b>Out</b>Flags with reasons, drafts to partners, a decision log</li>
    <li><b>Person</b>Decides every flag and sends every message</li>
   </ul>
-  <div><div class=url>localhost:8767</div>
-   <p class=small style="margin-top:18px">15 of 15 planted problems caught, 0 false flags<br>3,963 visits → 1,814 unique people</p></div>
+  <div>
+   <svg class=dflow viewBox="0 0 560 348" role=img aria-label="Data flow: Airtable, read through a read-only personal access token, into fixed rules, out to a page where a person decides. Nothing is written back.">
+    <defs><marker id=ah viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+    <!-- Airtable -->
+    <rect x="10" y="40" width="120" height="96" rx="10" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <rect x="10" y="40" width="120" height="24" rx="10" fill="#F6ECD6" stroke="#111" stroke-width="2.5"/>
+    <path d="M10 88 H130 M10 112 H130 M50 64 V136 M90 64 V136" stroke="#111" stroke-width="1.5" opacity=".5"/>
+    <text x="70" y="160" text-anchor="middle" font-family="League Spartan, sans-serif" font-size="15" font-weight="600" letter-spacing="1.5">AIRTABLE</text>
+    <text x="70" y="178" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" fill="#6B6A63">partner reports</text>
+    <!-- token -->
+    <path d="M138 88 H190" stroke="#111" stroke-width="2.5" marker-end="url(#ah)"/>
+    <g transform="translate(196 62)">
+     <rect x="0" y="0" width="112" height="52" rx="10" fill="#E9EDF5" stroke="#00205B" stroke-width="2.5"/>
+     <circle cx="26" cy="26" r="11" fill="none" stroke="#00205B" stroke-width="4"/>
+     <path d="M37 26 H84 M70 26 V36 M80 26 V34" stroke="#00205B" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <text x="252" y="136" text-anchor="middle" font-family="League Spartan, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2" fill="#00205B">PERSONAL ACCESS TOKEN</text>
+    <text x="252" y="154" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" fill="#6B6A63">read-only · one base</text>
+    <!-- rules -->
+    <path d="M312 88 H362" stroke="#111" stroke-width="2.5" marker-end="url(#ah)"/>
+    <g transform="translate(368 38)">
+     <path d="M0 0 H70 L92 22 V100 H0 Z" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+     <path d="M70 0 V22 H92" fill="#F3EFE2" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+     <path d="M14 40 H74 M14 56 H66 M14 72 H74 M14 88 H54" stroke="#00205B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <text x="414" y="160" text-anchor="middle" font-family="League Spartan, sans-serif" font-size="15" font-weight="600" letter-spacing="1.5">FIXED RULES</text>
+    <text x="414" y="178" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" fill="#6B6A63">checks.sql · no AI math</text>
+    <!-- down to page -->
+    <path d="M414 188 V214" stroke="#111" stroke-width="2.5" marker-end="url(#ah)"/>
+    <g transform="translate(300 222)">
+     <rect x="0" y="0" width="228" height="96" rx="8" fill="#fff" stroke="#111" stroke-width="2.5"/>
+     <path d="M0 18 H228" stroke="#111" stroke-width="2"/>
+     <circle cx="12" cy="9" r="3" fill="#D2453B"/><circle cx="23" cy="9" r="3" fill="#E2A65A"/><circle cx="34" cy="9" r="3" fill="#6E9F45"/>
+     <rect x="12" y="30" width="56" height="12" rx="3" fill="#F6E3E0"/><path d="M78 36 H212" stroke="#B9B3A3" stroke-width="3" stroke-linecap="round"/>
+     <rect x="12" y="52" width="56" height="12" rx="3" fill="#F6ECD6"/><path d="M78 58 H196" stroke="#B9B3A3" stroke-width="3" stroke-linecap="round"/>
+     <rect x="12" y="74" width="56" height="12" rx="3" fill="#E4E9F2"/><path d="M78 80 H204" stroke="#B9B3A3" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- person -->
+    <path d="M296 270 H232" stroke="#111" stroke-width="2.5" marker-end="url(#ah)"/>
+    <g transform="translate(150 230)">
+     <circle cx="40" cy="26" r="22" fill="#F6E0C4" stroke="#111" stroke-width="2.5"/>
+     <circle cx="32" cy="23" r="2.6" fill="#111"/><circle cx="48" cy="23" r="2.6" fill="#111"/>
+     <path d="M31 32 Q40 40 49 32" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+     <path d="M10 88 C10 62 70 62 70 88" fill="#00205B"/>
+    </g>
+    <text x="190" y="336" text-anchor="middle" font-family="League Spartan, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2" fill="#1A5E3D">A PERSON DECIDES</text>
+    <!-- no write back -->
+    <path d="M150 262 C60 262 60 200 70 190" fill="none" stroke="#971F2C" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#ahr)"/>
+    <defs><marker id=ahr viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#971F2C"/></marker></defs>
+    <g transform="translate(58 222)"><circle r="13" fill="#fff" stroke="#971F2C" stroke-width="2.5"/><path d="M-6 -6 L6 6 M6 -6 L-6 6" stroke="#971F2C" stroke-width="3" stroke-linecap="round"/></g>
+    <text x="22" y="292" font-family="Source Serif 4, serif" font-size="13" font-style="italic" fill="#971F2C">fixes made by hand,</text>
+    <text x="22" y="308" font-family="Source Serif 4, serif" font-size="13" font-style="italic" fill="#971F2C">never written back</text>
+   </svg>
+   <p class=small style="margin-top:6px">15 of 15 planted problems caught, 0 false flags · 3,963 visits → 1,814 unique people</p>
+  </div>
  </div>
 </section>
 
